@@ -1,0 +1,30 @@
+# Learn more about configuring your app at https://shopify.dev/docs/apps/tools/cli/configuration
+
+name = "Multi Shipping Tracker"
+client_id = "aadc699330697e0df247f4bc30f6d774"
+application_url = "https://YOUR_TUNNEL_URL.ngrok.io"
+embedded = true
+
+[build]
+automatically_update_urls_on_dev = true
+dev_store_url = "tangelos-com.myshopify.com"
+
+[access_scopes]
+scopes = "write_orders,read_orders,read_fulfillments,write_fulfillments"
+
+[auth]
+redirect_urls = [
+  "https://YOUR_TUNNEL_URL.ngrok.io/auth/callback",
+  "https://YOUR_TUNNEL_URL.ngrok.io/auth/shopify/callback",
+  "https://YOUR_TUNNEL_URL.ngrok.io/exitiframe"
+]
+
+[webhooks]
+api_version = "2024-10"
+
+[[webhooks.subscriptions]]
+topics = ["app/uninstalled"]
+uri = "/webhooks"
+
+[pos]
+embedded = false

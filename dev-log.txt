@@ -1,0 +1,1031 @@
+
+> dev
+> shopify app dev --store tangelos-com.myshopify.com --verbose
+
+2026-04-17T09:25:23.936Z: Running command app dev
+2026-04-17T09:25:23.949Z: Running system process in background:
+  · Command: /home/user/.nvm/versions/node/v22.22.2/bin/node /home/user/.npm-global/bin/shopify notifications list --ignore-errors
+  · Working directory: /var/www/html/multi-tracking-app
+
+2026-04-17T09:25:23.957Z: Notifications to show: 0
+2026-04-17T09:25:23.974Z: Reading cached app information for directory /var/www/html/multi-tracking-app...
+2026-04-17T09:25:23.974Z: Reading the content of file at shopify.app.multi-shipping-tracker1.toml...
+2026-04-17T09:25:23.978Z: Reading the content of file at shopify.app.multi-shipping-tracker1.toml...
+2026-04-17T09:25:23.980Z: Ensuring that the user is authenticated with the App Management API with the following scopes:
+[]
+
+2026-04-17T09:25:23.980Z: Getting session store...
+2026-04-17T09:25:23.981Z: Getting current session ID...
+2026-04-17T09:25:23.982Z: Validating existing session against the scopes:
+[
+  "openid",
+  "https://api.shopify.com/auth/shop.admin.graphql",
+  "https://api.shopify.com/auth/shop.admin.themes",
+  "https://api.shopify.com/auth/partners.collaborator-relationships.readonly",
+  "https://api.shopify.com/auth/shop.storefront-renderer.devtools",
+  "https://api.shopify.com/auth/partners.app.cli.access",
+  "https://api.shopify.com/auth/destinations.readonly",
+  "https://api.shopify.com/auth/organization.store-management",
+  "https://api.shopify.com/auth/organization.on-demand-user-access",
+  "https://api.shopify.com/auth/organization.apps.manage"
+]
+For applications:
+{
+  "appManagementApi": {
+    "scopes": []
+  },
+  "businessPlatformApi": {
+    "scopes": []
+  }
+}
+
+2026-04-17T09:25:23.983Z: - Token validation -> It's expired: false
+2026-04-17T09:25:23.987Z: Sending "BusinessPlatform" GraphQL request:
+  query UserInfo {
+  currentUserAccount {
+    uuid
+    email
+    organizations(first: 2) {
+      nodes {
+        name
+        __typename
+      }
+      __typename
+    }
+    __typename
+  }
+}
+
+With request headers:
+ - User-Agent: Shopify CLI; v=3.92.1
+ - Keep-Alive: timeout=30
+ - Sec-CH-UA-PLATFORM: linux
+ - Content-Type: application/json
+
+to https://destinations.shopifysvc.com/destinations/api/2020-07/graphql
+2026-04-17T09:25:23.994Z: Sending "App Management" GraphQL request:
+  query ActiveAppReleaseFromApiKey($apiKey: String!) {
+  app: appByKey(key: $apiKey) {
+    ...AppVersionInfo
+    __typename
+  }
+}
+
+fragment ReleasedAppModule on AppModule {
+  uuid
+  userIdentifier
+  handle
+  config
+  target
+  specification {
+    identifier
+    externalIdentifier
+    name
+    managementExperience
+  }
+}
+
+fragment AppVersionInfo on App {
+  id
+  key
+  organizationId
+  activeRoot {
+    clientCredentials {
+      secrets {
+        key
+      }
+    }
+    grantedShopifyApprovalScopes
+  }
+  activeRelease {
+    id
+    version {
+      name
+      appModules {
+        ...ReleasedAppModule
+      }
+    }
+  }
+}
+
+With variables:
+{
+  "apiKey": "*****"
+}
+
+With request headers:
+ - User-Agent: Shopify CLI; v=3.92.1
+ - Keep-Alive: timeout=30
+ - Sec-CH-UA-PLATFORM: linux
+ - Content-Type: application/json
+
+to https://app.shopify.com/app_management/unstable/graphql.json
+2026-04-17T09:25:25.190Z: Request to https://app.shopify.com/app_management/unstable/graphql.json completed in 1196 ms
+With response headers:
+ - content-type: application/json; charset=utf-8
+ - server-timing: processing;dur=173, verdict_flag_enabled;desc="count=3";dur=0.158, _y;desc="bf6f2f8e-ea8b-4f48-bea7-849cc7135081", _s;desc="f5716156-7e4b-43ce-af95-2fa6f60378ea"
+ - x-request-id: 019d9ac2-65f8-7157-9f63-5481540b6481-1776417924
+    
+2026-04-17T09:25:25.194Z: Sending "BusinessPlatform" GraphQL request:
+  query FindOrganizations($organizationId: OrganizationID!) {
+  currentUserAccount {
+    organization(id: $organizationId) {
+      id
+      name
+      __typename
+    }
+    __typename
+  }
+}
+
+With variables:
+{
+  "organizationId": "Z2lkOi8vb3JnYW5pemF0aW9uL09yZ2FuaXphdGlvbi8xMzUzNjY5Njg="
+}
+
+With request headers:
+ - User-Agent: Shopify CLI; v=3.92.1
+ - Keep-Alive: timeout=30
+ - Sec-CH-UA-PLATFORM: linux
+ - Content-Type: application/json
+
+to https://destinations.shopifysvc.com/destinations/api/2020-07/graphql
+2026-04-17T09:25:25.200Z: Sending "App Management" GraphQL request:
+  query fetchSpecifications($organizationId: ID!) {
+  specifications(organizationId: $organizationId) {
+    name
+    identifier
+    externalIdentifier
+    features
+    uidStrategy {
+      appModuleLimit
+      isClientProvided
+      __typename
+    }
+    validationSchema {
+      jsonSchema
+      __typename
+    }
+    __typename
+  }
+}
+
+With variables:
+{
+  "organizationId": "gid://shopify/Organization/135366968"
+}
+
+With request headers:
+ - User-Agent: Shopify CLI; v=3.92.1
+ - Keep-Alive: timeout=30
+ - Sec-CH-UA-PLATFORM: linux
+ - Content-Type: application/json
+
+to https://app.shopify.com/app_management/unstable/graphql.json
+2026-04-17T09:25:26.237Z: Request to https://app.shopify.com/app_management/unstable/graphql.json completed in 1037 ms
+With response headers:
+ - content-type: application/json; charset=utf-8
+ - server-timing: processing;dur=224, verdict_flag_enabled;desc="count=7";dur=0.521, _y;desc="d121c467-6201-439c-88e4-815415010c9f", _s;desc="c769da37-311f-4e10-a21b-b806ddca5153"
+ - x-request-id: 019d9ac2-69f0-7b6b-8cfe-552bdcc2fd2b-1776417925
+    
+2026-04-17T09:25:26.255Z: The following extension specifications were defined locally but not found in the remote specifications: events, tax_calculation
+2026-04-17T09:25:26.256Z: The following extension specifications were found in the remote specifications but not defined locally: admin_app, app_link, app_nav_item, bulk_action, checkout_script_tag, flow_action_definition, flow_trigger_definition, flow_trigger_discovery_webhook, manage_marketplaces, marketing_action, marketing_activity_extension, merchandising_create_publication, merchandising_fulfillment_variant_details, ping_message_callback, pos_link, product_configuration_link, resource_publication_settings, retail_cart_promotion, retail_product_recommendation, subscription_link
+2026-04-17T09:25:26.259Z: Reading the content of file at shopify.app.multi-shipping-tracker.toml...
+2026-04-17T09:25:26.259Z: Reading the content of file at shopify.app.toml...
+2026-04-17T09:25:26.261Z: Reading the content of file at .gitignore...
+2026-04-17T09:25:26.730Z: Reading the content of file at package.json...
+2026-04-17T09:25:26.750Z: Running system process:
+  · Command: npm prefix
+  · Working directory: /var/www/html/multi-tracking-app
+
+2026-04-17T09:25:26.875Z: Obtaining the dependency manager in directory /var/www/html/multi-tracking-app...
+2026-04-17T09:25:26.876Z: Reading the content of file at package.json...
+2026-04-17T09:25:26.878Z: Reading the content of file at .shopify/project.json...
+2026-04-17T09:25:26.888Z: Notifications to show: 0
+2026-04-17T09:25:26.890Z: Unable to decide project type as no web backend
+2026-04-17T09:25:26.891Z: Reading cached app information for directory /var/www/html/multi-tracking-app...
+2026-04-17T09:25:26.891Z: Storing app information for directory /var/www/html/multi-tracking-app:{
+  "appId": "ebd221f0ec44ab4860603264af02441c",
+  "title": "Multi Shipping Tracker",
+  "directory": "/var/www/html/multi-tracking-app",
+  "orgId": "135366968"
+}
+2026-04-17T09:25:26.906Z: Sending "BusinessPlatform" GraphQL request:
+  query FetchStoreByDomain($domain: String, $storeTypes: String!) {
+  organization {
+    id
+    name
+    accessibleShops(
+      filters: {field: STORE_TYPE, operator: IN, value: $storeTypes}
+      search: $domain
+    ) {
+      edges {
+        node {
+          id
+          externalId
+          name
+          storeType
+          primaryDomain
+          shortName
+          url
+          __typename
+        }
+        __typename
+      }
+      __typename
+    }
+    currentUser {
+      organizationPermissions
+      __typename
+    }
+    __typename
+  }
+}
+
+With variables:
+{
+  "domain": "tangelos-com.myshopify.com",
+  "storeTypes": "app_development"
+}
+
+With request headers:
+ - User-Agent: Shopify CLI; v=3.92.1
+ - Keep-Alive: timeout=30
+ - Sec-CH-UA-PLATFORM: linux
+ - Content-Type: application/json
+
+to https://destinations.shopifysvc.com/organizations/api/unstable/organization/135366968/graphql
+2026-04-17T09:25:27.747Z: Request to https://destinations.shopifysvc.com/organizations/api/unstable/organization/135366968/graphql completed in 841 ms
+With response headers:
+ - cache-control: max-age=0, private, must-revalidate
+ - content-type: application/json; charset=utf-8
+ - etag: W/"c2fffa269fbf47f18f264e23b87860f6"
+ - server-timing: processing;dur=118, socket_queue;dur=3.027, util;dur=0.04, cfRequestDuration;dur=421.999931
+ - x-request-id: bdb42b5f-ddc3-4be2-b940-c783ccbab7a5-1776417927
+    
+2026-04-17T09:25:27.749Z: Sending "BusinessPlatform" GraphQL request:
+  mutation ProvisionShopAccess($input: OrganizationUserProvisionShopAccessInput!) {
+  organizationUserProvisionShopAccess(
+    organizationUserProvisionShopAccessInput: $input
+  ) {
+    success
+    userErrors {
+      message
+      __typename
+    }
+    __typename
+  }
+}
+
+With variables:
+{
+  "input": {
+    "shopifyShopId": "Z2lkOi8vb3JnYW5pemF0aW9uL1Nob3BpZnlTaG9wLzY0NzU5MzAwMjU2"
+  }
+}
+
+With request headers:
+ - User-Agent: Shopify CLI; v=3.92.1
+ - Keep-Alive: timeout=30
+ - Sec-CH-UA-PLATFORM: linux
+ - Content-Type: application/json
+
+to https://destinations.shopifysvc.com/organizations/api/unstable/organization/135366968/graphql
+2026-04-17T09:25:28.357Z: Request to https://destinations.shopifysvc.com/organizations/api/unstable/organization/135366968/graphql completed in 608 ms
+With response headers:
+ - cache-control: max-age=0, private, must-revalidate
+ - content-type: application/json; charset=utf-8
+ - etag: W/"68abd614679dbb04670a77b6743f6a0e"
+ - server-timing: processing;dur=54, socket_queue;dur=2.252, util;dur=0.16, cfRequestDuration;dur=345.000029
+ - x-request-id: af848c5b-afd1-4f2b-b7d5-be5473f69083-1776417927
+    
+2026-04-17T09:25:28.358Z: Getting a random port...
+2026-04-17T09:25:28.360Z: Random port obtained: 43681
+2026-04-17T09:25:28.404Z: cloudflared already installed, skipping
+2026-04-17T09:25:28.415Z: Running system process:
+  · Command: /home/user/.npm-global/lib/node_modules/@shopify/cli/bin/cloudflared tunnel --url http://localhost:43681 --no-autoupdate
+  · Working directory: /var/www/html/multi-tracking-app
+
+2026-04-17T09:25:28.420Z: Sending "App Management" GraphQL request:
+  query ActiveAppReleaseFromApiKey($apiKey: String!) {
+  app: appByKey(key: $apiKey) {
+    ...AppVersionInfo
+    __typename
+  }
+}
+
+fragment ReleasedAppModule on AppModule {
+  uuid
+  userIdentifier
+  handle
+  config
+  target
+  specification {
+    identifier
+    externalIdentifier
+    name
+    managementExperience
+  }
+}
+
+fragment AppVersionInfo on App {
+  id
+  key
+  organizationId
+  activeRoot {
+    clientCredentials {
+      secrets {
+        key
+      }
+    }
+    grantedShopifyApprovalScopes
+  }
+  activeRelease {
+    id
+    version {
+      name
+      appModules {
+        ...ReleasedAppModule
+      }
+    }
+  }
+}
+
+With variables:
+{
+  "apiKey": "*****"
+}
+
+With request headers:
+ - User-Agent: Shopify CLI; v=3.92.1
+ - Keep-Alive: timeout=30
+ - Sec-CH-UA-PLATFORM: linux
+ - Content-Type: application/json
+
+to https://app.shopify.com/app_management/unstable/graphql.json
+2026-04-17T09:25:28.427Z: 2026-04-17T09:25:28Z INF Thank you for trying Cloudflare Tunnel. Doing so, without a Cloudflare account, is a quick way to experiment and try it out. However, be aware that these account-less Tunnels have no uptime guarantee. If you intend to use Tunnels in production you should use a pre-created named tunnel by following: https://developers.cloudflare.com/cloudflare-one/connections/connect-apps
+2026-04-17T09:25:28Z INF Requesting new quick Tunnel on trycloudflare.com...
+
+2026-04-17T09:25:29.387Z: Request to https://app.shopify.com/app_management/unstable/graphql.json completed in 966 ms
+With response headers:
+ - content-type: application/json; charset=utf-8
+ - server-timing: processing;dur=160, verdict_flag_enabled;desc="count=3";dur=0.145, _y;desc="c88834ec-1835-4fa7-b626-2214c822f90e", _s;desc="7ebd744a-9c77-4feb-a92a-81c7b076d7b6", cfRequestDuration;dur=579.999924
+ - x-request-id: da2934cf-891d-4d9a-a3e8-088dc40a9d79-1776417928
+    
+2026-04-17T09:25:29.391Z: Reading cached app information for directory /var/www/html/multi-tracking-app...
+╭─ info ───────────────────────────────────────────────────────────────────────╮
+│                                                                              │
+│  Using shopify.app.multi-shipping-tracker1.toml for default values:          │
+│                                                                              │
+│    • Org:             Tangelos                                               │
+│    • App:             Multi Shipping Tracker                                 │
+│    • Dev store:       tangelos-com.myshopify.com                             │
+│    • Update URLs:     Yes                                                    │
+│                                                                              │
+│   You can pass `--reset` to your command to reset your app configuration.    │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+
+▁▁▂▂▃▃▄▄▅▅▆▆▇▇██▇▇▆▆▅▅▄▄▃▃▂▂▁▁▁▁▂▂▃▃▄▄▅▅▆▆▇▇██▇▇▆▆▅▅▄▄▃▃▂▂▁▁▁▁▂▂▃▃▄▄▅▅▆▆▇▇██▇▇▆▆
+▅▅▄▄▃▃▂▂▁▁
+Installing dependencies ...
+2026-04-17T09:25:29.519Z: Running system process:
+  · Command: npm install
+  · Working directory: /var/www/html/multi-tracking-app
+
+2026-04-17T09:25:29.532Z: Running system process:
+  · Command: npm install
+  · Working directory: /var/www/html/multi-tracking-app/extensions/order-tracking-ui
+
+[2K[1A[2K[1A[2K[1A[2K[G▁▁▁▁▂▂▃▃▄▄▅▅▆▆▇▇██▇▇▆▆▅▅▄▄▃▃▂▂▁▁▁▁▂▂▃▃▄▄▅▅▆▆▇▇██▇▇▆▆▅▅▄▄▃▃▂▂▁▁▁▁▂▂▃▃▄▄▅▅▆▆▇▇██▇▇
+Installing dependencies ...
+[2K[1A[2K[1A[2K[G▂▁▁▁▁▂▂▃▃▄▄▅▅▆▆▇▇██▇▇▆▆▅▅▄▄▃▃▂▂▁▁▁▁▂▂▃▃▄▄▅▅▆▆▇▇██▇▇▆▆▅▅▄▄▃▃▂▂▁▁▁▁▂▂▃▃▄▄▅▅▆▆▇▇██▇
+Installing dependencies ...
+[2K[1A[2K[1A[2K[G▂▂▁▁▁▁▂▂▃▃▄▄▅▅▆▆▇▇██▇▇▆▆▅▅▄▄▃▃▂▂▁▁▁▁▂▂▃▃▄▄▅▅▆▆▇▇██▇▇▆▆▅▅▄▄▃▃▂▂▁▁▁▁▂▂▃▃▄▄▅▅▆▆▇▇██
+Installing dependencies ...
+[2K[1A[2K[1A[2K[G▃▂▂▁▁▁▁▂▂▃▃▄▄▅▅▆▆▇▇██▇▇▆▆▅▅▄▄▃▃▂▂▁▁▁▁▂▂▃▃▄▄▅▅▆▆▇▇██▇▇▆▆▅▅▄▄▃▃▂▂▁▁▁▁▂▂▃▃▄▄▅▅▆▆▇▇█
+Installing dependencies ...
+[2K[1A[2K[1A[2K[G▃▃▂▂▁▁▁▁▂▂▃▃▄▄▅▅▆▆▇▇██▇▇▆▆▅▅▄▄▃▃▂▂▁▁▁▁▂▂▃▃▄▄▅▅▆▆▇▇██▇▇▆▆▅▅▄▄▃▃▂▂▁▁▁▁▂▂▃▃▄▄▅▅▆▆▇▇
+Installing dependencies ...
+[2K[1A[2K[1A[2K[G▄▃▃▂▂▁▁▁▁▂▂▃▃▄▄▅▅▆▆▇▇██▇▇▆▆▅▅▄▄▃▃▂▂▁▁▁▁▂▂▃▃▄▄▅▅▆▆▇▇██▇▇▆▆▅▅▄▄▃▃▂▂▁▁▁▁▂▂▃▃▄▄▅▅▆▆▇
+Installing dependencies ...
+[2K[1A[2K[1A[2K[G▄▄▃▃▂▂▁▁▁▁▂▂▃▃▄▄▅▅▆▆▇▇██▇▇▆▆▅▅▄▄▃▃▂▂▁▁▁▁▂▂▃▃▄▄▅▅▆▆▇▇██▇▇▆▆▅▅▄▄▃▃▂▂▁▁▁▁▂▂▃▃▄▄▅▅▆▆
+Installing dependencies ...
+[2K[1A[2K[1A[2K[G▅▄▄▃▃▂▂▁▁▁▁▂▂▃▃▄▄▅▅▆▆▇▇██▇▇▆▆▅▅▄▄▃▃▂▂▁▁▁▁▂▂▃▃▄▄▅▅▆▆▇▇██▇▇▆▆▅▅▄▄▃▃▂▂▁▁▁▁▂▂▃▃▄▄▅▅▆
+Installing dependencies ...
+[2K[1A[2K[1A[2K[G▅▅▄▄▃▃▂▂▁▁▁▁▂▂▃▃▄▄▅▅▆▆▇▇██▇▇▆▆▅▅▄▄▃▃▂▂▁▁▁▁▂▂▃▃▄▄▅▅▆▆▇▇██▇▇▆▆▅▅▄▄▃▃▂▂▁▁▁▁▂▂▃▃▄▄▅▅
+Installing dependencies ...
+[2K[1A[2K[1A[2K[G▆▅▅▄▄▃▃▂▂▁▁▁▁▂▂▃▃▄▄▅▅▆▆▇▇██▇▇▆▆▅▅▄▄▃▃▂▂▁▁▁▁▂▂▃▃▄▄▅▅▆▆▇▇██▇▇▆▆▅▅▄▄▃▃▂▂▁▁▁▁▂▂▃▃▄▄▅
+Installing dependencies ...
+[2K[1A[2K[1A[2K[G▆▆▅▅▄▄▃▃▂▂▁▁▁▁▂▂▃▃▄▄▅▅▆▆▇▇██▇▇▆▆▅▅▄▄▃▃▂▂▁▁▁▁▂▂▃▃▄▄▅▅▆▆▇▇██▇▇▆▆▅▅▄▄▃▃▂▂▁▁▁▁▂▂▃▃▄▄
+Installing dependencies ...
+[2K[1A[2K[1A[2K[G▇▆▆▅▅▄▄▃▃▂▂▁▁▁▁▂▂▃▃▄▄▅▅▆▆▇▇██▇▇▆▆▅▅▄▄▃▃▂▂▁▁▁▁▂▂▃▃▄▄▅▅▆▆▇▇██▇▇▆▆▅▅▄▄▃▃▂▂▁▁▁▁▂▂▃▃▄
+Installing dependencies ...
+[2K[1A[2K[1A[2K[G▇▇▆▆▅▅▄▄▃▃▂▂▁▁▁▁▂▂▃▃▄▄▅▅▆▆▇▇██▇▇▆▆▅▅▄▄▃▃▂▂▁▁▁▁▂▂▃▃▄▄▅▅▆▆▇▇██▇▇▆▆▅▅▄▄▃▃▂▂▁▁▁▁▂▂▃▃
+Installing dependencies ...
+[2K[1A[2K[1A[2K[G█▇▇▆▆▅▅▄▄▃▃▂▂▁▁▁▁▂▂▃▃▄▄▅▅▆▆▇▇██▇▇▆▆▅▅▄▄▃▃▂▂▁▁▁▁▂▂▃▃▄▄▅▅▆▆▇▇██▇▇▆▆▅▅▄▄▃▃▂▂▁▁▁▁▂▂▃
+Installing dependencies ...
+[2K[1A[2K[1A[2K[G██▇▇▆▆▅▅▄▄▃▃▂▂▁▁▁▁▂▂▃▃▄▄▅▅▆▆▇▇██▇▇▆▆▅▅▄▄▃▃▂▂▁▁▁▁▂▂▃▃▄▄▅▅▆▆▇▇██▇▇▆▆▅▅▄▄▃▃▂▂▁▁▁▁▂▂
+Installing dependencies ...
+[2K[1A[2K[1A[2K[G▇██▇▇▆▆▅▅▄▄▃▃▂▂▁▁▁▁▂▂▃▃▄▄▅▅▆▆▇▇██▇▇▆▆▅▅▄▄▃▃▂▂▁▁▁▁▂▂▃▃▄▄▅▅▆▆▇▇██▇▇▆▆▅▅▄▄▃▃▂▂▁▁▁▁▂
+Installing dependencies ...
+[2K[1A[2K[1A[2K[G▇▇██▇▇▆▆▅▅▄▄▃▃▂▂▁▁▁▁▂▂▃▃▄▄▅▅▆▆▇▇██▇▇▆▆▅▅▄▄▃▃▂▂▁▁▁▁▂▂▃▃▄▄▅▅▆▆▇▇██▇▇▆▆▅▅▄▄▃▃▂▂▁▁▁▁
+Installing dependencies ...
+[2K[1A[2K[1A[2K[G▆▇▇██▇▇▆▆▅▅▄▄▃▃▂▂▁▁▁▁▂▂▃▃▄▄▅▅▆▆▇▇██▇▇▆▆▅▅▄▄▃▃▂▂▁▁▁▁▂▂▃▃▄▄▅▅▆▆▇▇██▇▇▆▆▅▅▄▄▃▃▂▂▁▁▁
+Installing dependencies ...
+[2K[1A[2K[1A[2K[G▆▆▇▇██▇▇▆▆▅▅▄▄▃▃▂▂▁▁▁▁▂▂▃▃▄▄▅▅▆▆▇▇██▇▇▆▆▅▅▄▄▃▃▂▂▁▁▁▁▂▂▃▃▄▄▅▅▆▆▇▇██▇▇▆▆▅▅▄▄▃▃▂▂▁▁
+Installing dependencies ...
+[2K[1A[2K[1A[2K[G▅▆▆▇▇██▇▇▆▆▅▅▄▄▃▃▂▂▁▁▁▁▂▂▃▃▄▄▅▅▆▆▇▇██▇▇▆▆▅▅▄▄▃▃▂▂▁▁▁▁▂▂▃▃▄▄▅▅▆▆▇▇██▇▇▆▆▅▅▄▄▃▃▂▂▁
+Installing dependencies ...
+[2K[1A[2K[1A[2K[G▅▅▆▆▇▇██▇▇▆▆▅▅▄▄▃▃▂▂▁▁▁▁▂▂▃▃▄▄▅▅▆▆▇▇██▇▇▆▆▅▅▄▄▃▃▂▂▁▁▁▁▂▂▃▃▄▄▅▅▆▆▇▇██▇▇▆▆▅▅▄▄▃▃▂▂
+Installing dependencies ...
+[2K[1A[2K[1A[2K[G▄▅▅▆▆▇▇██▇▇▆▆▅▅▄▄▃▃▂▂▁▁▁▁▂▂▃▃▄▄▅▅▆▆▇▇██▇▇▆▆▅▅▄▄▃▃▂▂▁▁▁▁▂▂▃▃▄▄▅▅▆▆▇▇██▇▇▆▆▅▅▄▄▃▃▂
+Installing dependencies ...
+[2K[1A[2K[1A[2K[G▄▄▅▅▆▆▇▇██▇▇▆▆▅▅▄▄▃▃▂▂▁▁▁▁▂▂▃▃▄▄▅▅▆▆▇▇██▇▇▆▆▅▅▄▄▃▃▂▂▁▁▁▁▂▂▃▃▄▄▅▅▆▆▇▇██▇▇▆▆▅▅▄▄▃▃
+Installing dependencies ...
+[2K[1A[2K[1A[2K[G▃▄▄▅▅▆▆▇▇██▇▇▆▆▅▅▄▄▃▃▂▂▁▁▁▁▂▂▃▃▄▄▅▅▆▆▇▇██▇▇▆▆▅▅▄▄▃▃▂▂▁▁▁▁▂▂▃▃▄▄▅▅▆▆▇▇██▇▇▆▆▅▅▄▄▃
+Installing dependencies ...
+[2K[1A[2K[1A[2K[G▃▃▄▄▅▅▆▆▇▇██▇▇▆▆▅▅▄▄▃▃▂▂▁▁▁▁▂▂▃▃▄▄▅▅▆▆▇▇██▇▇▆▆▅▅▄▄▃▃▂▂▁▁▁▁▂▂▃▃▄▄▅▅▆▆▇▇██▇▇▆▆▅▅▄▄
+Installing dependencies ...
+[2K[1A[2K[1A[2K[G▂▃▃▄▄▅▅▆▆▇▇██▇▇▆▆▅▅▄▄▃▃▂▂▁▁▁▁▂▂▃▃▄▄▅▅▆▆▇▇██▇▇▆▆▅▅▄▄▃▃▂▂▁▁▁▁▂▂▃▃▄▄▅▅▆▆▇▇██▇▇▆▆▅▅▄
+Installing dependencies ...
+[2K[1A[2K[1A[2K[G▂▂▃▃▄▄▅▅▆▆▇▇██▇▇▆▆▅▅▄▄▃▃▂▂▁▁▁▁▂▂▃▃▄▄▅▅▆▆▇▇██▇▇▆▆▅▅▄▄▃▃▂▂▁▁▁▁▂▂▃▃▄▄▅▅▆▆▇▇██▇▇▆▆▅▅
+Installing dependencies ...
+[2K[1A[2K[1A[2K[G▁▂▂▃▃▄▄▅▅▆▆▇▇██▇▇▆▆▅▅▄▄▃▃▂▂▁▁▁▁▂▂▃▃▄▄▅▅▆▆▇▇██▇▇▆▆▅▅▄▄▃▃▂▂▁▁▁▁▂▂▃▃▄▄▅▅▆▆▇▇██▇▇▆▆▅
+Installing dependencies ...
+[2K[1A[2K[1A[2K[G▁▁▂▂▃▃▄▄▅▅▆▆▇▇██▇▇▆▆▅▅▄▄▃▃▂▂▁▁▁▁▂▂▃▃▄▄▅▅▆▆▇▇██▇▇▆▆▅▅▄▄▃▃▂▂▁▁▁▁▂▂▃▃▄▄▅▅▆▆▇▇██▇▇▆▆
+Installing dependencies ...
+[2K[1A[2K[1A[2K[G▁▁▁▂▂▃▃▄▄▅▅▆▆▇▇██▇▇▆▆▅▅▄▄▃▃▂▂▁▁▁▁▂▂▃▃▄▄▅▅▆▆▇▇██▇▇▆▆▅▅▄▄▃▃▂▂▁▁▁▁▂▂▃▃▄▄▅▅▆▆▇▇██▇▇▆
+Installing dependencies ...
+[2K[1A[2K[1A[2K[G▁▁▁▁▂▂▃▃▄▄▅▅▆▆▇▇██▇▇▆▆▅▅▄▄▃▃▂▂▁▁▁▁▂▂▃▃▄▄▅▅▆▆▇▇██▇▇▆▆▅▅▄▄▃▃▂▂▁▁▁▁▂▂▃▃▄▄▅▅▆▆▇▇██▇▇
+Installing dependencies ...
+[2K[1A[2K[1A[2K[G▂▁▁▁▁▂▂▃▃▄▄▅▅▆▆▇▇██▇▇▆▆▅▅▄▄▃▃▂▂▁▁▁▁▂▂▃▃▄▄▅▅▆▆▇▇██▇▇▆▆▅▅▄▄▃▃▂▂▁▁▁▁▂▂▃▃▄▄▅▅▆▆▇▇██▇
+Installing dependencies ...
+[2K[1A[2K[1A[2K[G▂▂▁▁▁▁▂▂▃▃▄▄▅▅▆▆▇▇██▇▇▆▆▅▅▄▄▃▃▂▂▁▁▁▁▂▂▃▃▄▄▅▅▆▆▇▇██▇▇▆▆▅▅▄▄▃▃▂▂▁▁▁▁▂▂▃▃▄▄▅▅▆▆▇▇██
+Installing dependencies ...
+[2K[1A[2K[1A[2K[G▃▂▂▁▁▁▁▂▂▃▃▄▄▅▅▆▆▇▇██▇▇▆▆▅▅▄▄▃▃▂▂▁▁▁▁▂▂▃▃▄▄▅▅▆▆▇▇██▇▇▆▆▅▅▄▄▃▃▂▂▁▁▁▁▂▂▃▃▄▄▅▅▆▆▇▇█
+Installing dependencies ...
+[2K[1A[2K[1A[2K[G▃▃▂▂▁▁▁▁▂▂▃▃▄▄▅▅▆▆▇▇██▇▇▆▆▅▅▄▄▃▃▂▂▁▁▁▁▂▂▃▃▄▄▅▅▆▆▇▇██▇▇▆▆▅▅▄▄▃▃▂▂▁▁▁▁▂▂▃▃▄▄▅▅▆▆▇▇
+Installing dependencies ...
+[2K[1A[2K[1A[2K[G▄▃▃▂▂▁▁▁▁▂▂▃▃▄▄▅▅▆▆▇▇██▇▇▆▆▅▅▄▄▃▃▂▂▁▁▁▁▂▂▃▃▄▄▅▅▆▆▇▇██▇▇▆▆▅▅▄▄▃▃▂▂▁▁▁▁▂▂▃▃▄▄▅▅▆▆▇
+Installing dependencies ...
+[2K[1A[2K[1A[2K[G▄▄▃▃▂▂▁▁▁▁▂▂▃▃▄▄▅▅▆▆▇▇██▇▇▆▆▅▅▄▄▃▃▂▂▁▁▁▁▂▂▃▃▄▄▅▅▆▆▇▇██▇▇▆▆▅▅▄▄▃▃▂▂▁▁▁▁▂▂▃▃▄▄▅▅▆▆
+Installing dependencies ...
+[2K[1A[2K[1A[2K[G▅▄▄▃▃▂▂▁▁▁▁▂▂▃▃▄▄▅▅▆▆▇▇██▇▇▆▆▅▅▄▄▃▃▂▂▁▁▁▁▂▂▃▃▄▄▅▅▆▆▇▇██▇▇▆▆▅▅▄▄▃▃▂▂▁▁▁▁▂▂▃▃▄▄▅▅▆
+Installing dependencies ...
+[2K[1A[2K[1A[2K[G▅▅▄▄▃▃▂▂▁▁▁▁▂▂▃▃▄▄▅▅▆▆▇▇██▇▇▆▆▅▅▄▄▃▃▂▂▁▁▁▁▂▂▃▃▄▄▅▅▆▆▇▇██▇▇▆▆▅▅▄▄▃▃▂▂▁▁▁▁▂▂▃▃▄▄▅▅
+Installing dependencies ...
+[2K[1A[2K[1A[2K[G▆▅▅▄▄▃▃▂▂▁▁▁▁▂▂▃▃▄▄▅▅▆▆▇▇██▇▇▆▆▅▅▄▄▃▃▂▂▁▁▁▁▂▂▃▃▄▄▅▅▆▆▇▇██▇▇▆▆▅▅▄▄▃▃▂▂▁▁▁▁▂▂▃▃▄▄▅
+Installing dependencies ...
+[2K[1A[2K[1A[2K[G▆▆▅▅▄▄▃▃▂▂▁▁▁▁▂▂▃▃▄▄▅▅▆▆▇▇██▇▇▆▆▅▅▄▄▃▃▂▂▁▁▁▁▂▂▃▃▄▄▅▅▆▆▇▇██▇▇▆▆▅▅▄▄▃▃▂▂▁▁▁▁▂▂▃▃▄▄
+Installing dependencies ...
+[2K[1A[2K[1A[2K[G▇▆▆▅▅▄▄▃▃▂▂▁▁▁▁▂▂▃▃▄▄▅▅▆▆▇▇██▇▇▆▆▅▅▄▄▃▃▂▂▁▁▁▁▂▂▃▃▄▄▅▅▆▆▇▇██▇▇▆▆▅▅▄▄▃▃▂▂▁▁▁▁▂▂▃▃▄
+Installing dependencies ...
+[2K[1A[2K[1A[2K[G▇▇▆▆▅▅▄▄▃▃▂▂▁▁▁▁▂▂▃▃▄▄▅▅▆▆▇▇██▇▇▆▆▅▅▄▄▃▃▂▂▁▁▁▁▂▂▃▃▄▄▅▅▆▆▇▇██▇▇▆▆▅▅▄▄▃▃▂▂▁▁▁▁▂▂▃▃
+Installing dependencies ...
+[2K[1A[2K[1A[2K[G█▇▇▆▆▅▅▄▄▃▃▂▂▁▁▁▁▂▂▃▃▄▄▅▅▆▆▇▇██▇▇▆▆▅▅▄▄▃▃▂▂▁▁▁▁▂▂▃▃▄▄▅▅▆▆▇▇██▇▇▆▆▅▅▄▄▃▃▂▂▁▁▁▁▂▂▃
+Installing dependencies ...
+[2K[1A[2K[1A[2K[G██▇▇▆▆▅▅▄▄▃▃▂▂▁▁▁▁▂▂▃▃▄▄▅▅▆▆▇▇██▇▇▆▆▅▅▄▄▃▃▂▂▁▁▁▁▂▂▃▃▄▄▅▅▆▆▇▇██▇▇▆▆▅▅▄▄▃▃▂▂▁▁▁▁▂▂
+Installing dependencies ...
+[2K[1A[2K[1A[2K[G▇██▇▇▆▆▅▅▄▄▃▃▂▂▁▁▁▁▂▂▃▃▄▄▅▅▆▆▇▇██▇▇▆▆▅▅▄▄▃▃▂▂▁▁▁▁▂▂▃▃▄▄▅▅▆▆▇▇██▇▇▆▆▅▅▄▄▃▃▂▂▁▁▁▁▂
+Installing dependencies ...
+[2K[1A[2K[1A[2K[G▇▇██▇▇▆▆▅▅▄▄▃▃▂▂▁▁▁▁▂▂▃▃▄▄▅▅▆▆▇▇██▇▇▆▆▅▅▄▄▃▃▂▂▁▁▁▁▂▂▃▃▄▄▅▅▆▆▇▇██▇▇▆▆▅▅▄▄▃▃▂▂▁▁▁▁
+Installing dependencies ...
+[2K[1A[2K[1A[2K[G▆▇▇██▇▇▆▆▅▅▄▄▃▃▂▂▁▁▁▁▂▂▃▃▄▄▅▅▆▆▇▇██▇▇▆▆▅▅▄▄▃▃▂▂▁▁▁▁▂▂▃▃▄▄▅▅▆▆▇▇██▇▇▆▆▅▅▄▄▃▃▂▂▁▁▁
+Installing dependencies ...
+[2K[1A[2K[1A[2K[G▆▆▇▇██▇▇▆▆▅▅▄▄▃▃▂▂▁▁▁▁▂▂▃▃▄▄▅▅▆▆▇▇██▇▇▆▆▅▅▄▄▃▃▂▂▁▁▁▁▂▂▃▃▄▄▅▅▆▆▇▇██▇▇▆▆▅▅▄▄▃▃▂▂▁▁
+Installing dependencies ...
+[2K[1A[2K[1A[2K[G▅▆▆▇▇██▇▇▆▆▅▅▄▄▃▃▂▂▁▁▁▁▂▂▃▃▄▄▅▅▆▆▇▇██▇▇▆▆▅▅▄▄▃▃▂▂▁▁▁▁▂▂▃▃▄▄▅▅▆▆▇▇██▇▇▆▆▅▅▄▄▃▃▂▂▁
+Installing dependencies ...
+[2K[1A[2K[1A[2K[G▅▅▆▆▇▇██▇▇▆▆▅▅▄▄▃▃▂▂▁▁▁▁▂▂▃▃▄▄▅▅▆▆▇▇██▇▇▆▆▅▅▄▄▃▃▂▂▁▁▁▁▂▂▃▃▄▄▅▅▆▆▇▇██▇▇▆▆▅▅▄▄▃▃▂▂
+Installing dependencies ...
+[2K[1A[2K[1A[2K[G▄▅▅▆▆▇▇██▇▇▆▆▅▅▄▄▃▃▂▂▁▁▁▁▂▂▃▃▄▄▅▅▆▆▇▇██▇▇▆▆▅▅▄▄▃▃▂▂▁▁▁▁▂▂▃▃▄▄▅▅▆▆▇▇██▇▇▆▆▅▅▄▄▃▃▂
+Installing dependencies ...
+[2K[1A[2K[1A[2K[G▄▄▅▅▆▆▇▇██▇▇▆▆▅▅▄▄▃▃▂▂▁▁▁▁▂▂▃▃▄▄▅▅▆▆▇▇██▇▇▆▆▅▅▄▄▃▃▂▂▁▁▁▁▂▂▃▃▄▄▅▅▆▆▇▇██▇▇▆▆▅▅▄▄▃▃
+Installing dependencies ...
+[2K[1A[2K[1A[2K[G▃▄▄▅▅▆▆▇▇██▇▇▆▆▅▅▄▄▃▃▂▂▁▁▁▁▂▂▃▃▄▄▅▅▆▆▇▇██▇▇▆▆▅▅▄▄▃▃▂▂▁▁▁▁▂▂▃▃▄▄▅▅▆▆▇▇██▇▇▆▆▅▅▄▄▃
+Installing dependencies ...
+[2K[1A[2K[1A[2K[G▃▃▄▄▅▅▆▆▇▇██▇▇▆▆▅▅▄▄▃▃▂▂▁▁▁▁▂▂▃▃▄▄▅▅▆▆▇▇██▇▇▆▆▅▅▄▄▃▃▂▂▁▁▁▁▂▂▃▃▄▄▅▅▆▆▇▇██▇▇▆▆▅▅▄▄
+Installing dependencies ...
+[2K[1A[2K[1A[2K[G▂▃▃▄▄▅▅▆▆▇▇██▇▇▆▆▅▅▄▄▃▃▂▂▁▁▁▁▂▂▃▃▄▄▅▅▆▆▇▇██▇▇▆▆▅▅▄▄▃▃▂▂▁▁▁▁▂▂▃▃▄▄▅▅▆▆▇▇██▇▇▆▆▅▅▄
+Installing dependencies ...
+[2K[1A[2K[1A[2K[G▂▂▃▃▄▄▅▅▆▆▇▇██▇▇▆▆▅▅▄▄▃▃▂▂▁▁▁▁▂▂▃▃▄▄▅▅▆▆▇▇██▇▇▆▆▅▅▄▄▃▃▂▂▁▁▁▁▂▂▃▃▄▄▅▅▆▆▇▇██▇▇▆▆▅▅
+Installing dependencies ...
+[2K[1A[2K[1A[2K[G▁▂▂▃▃▄▄▅▅▆▆▇▇██▇▇▆▆▅▅▄▄▃▃▂▂▁▁▁▁▂▂▃▃▄▄▅▅▆▆▇▇██▇▇▆▆▅▅▄▄▃▃▂▂▁▁▁▁▂▂▃▃▄▄▅▅▆▆▇▇██▇▇▆▆▅
+Installing dependencies ...
+[2K[1A[2K[1A[2K[G▁▁▂▂▃▃▄▄▅▅▆▆▇▇██▇▇▆▆▅▅▄▄▃▃▂▂▁▁▁▁▂▂▃▃▄▄▅▅▆▆▇▇██▇▇▆▆▅▅▄▄▃▃▂▂▁▁▁▁▂▂▃▃▄▄▅▅▆▆▇▇██▇▇▆▆
+Installing dependencies ...
+[2K[1A[2K[1A[2K[G▁▁▁▂▂▃▃▄▄▅▅▆▆▇▇██▇▇▆▆▅▅▄▄▃▃▂▂▁▁▁▁▂▂▃▃▄▄▅▅▆▆▇▇██▇▇▆▆▅▅▄▄▃▃▂▂▁▁▁▁▂▂▃▃▄▄▅▅▆▆▇▇██▇▇▆
+Installing dependencies ...
+[2K[1A[2K[1A[2K[G▁▁▁▁▂▂▃▃▄▄▅▅▆▆▇▇██▇▇▆▆▅▅▄▄▃▃▂▂▁▁▁▁▂▂▃▃▄▄▅▅▆▆▇▇██▇▇▆▆▅▅▄▄▃▃▂▂▁▁▁▁▂▂▃▃▄▄▅▅▆▆▇▇██▇▇
+Installing dependencies ...
+[2K[1A[2K[1A[2K[G▂▁▁▁▁▂▂▃▃▄▄▅▅▆▆▇▇██▇▇▆▆▅▅▄▄▃▃▂▂▁▁▁▁▂▂▃▃▄▄▅▅▆▆▇▇██▇▇▆▆▅▅▄▄▃▃▂▂▁▁▁▁▂▂▃▃▄▄▅▅▆▆▇▇██▇
+Installing dependencies ...
+[2K[1A[2K[1A[2K[G▂▂▁▁▁▁▂▂▃▃▄▄▅▅▆▆▇▇██▇▇▆▆▅▅▄▄▃▃▂▂▁▁▁▁▂▂▃▃▄▄▅▅▆▆▇▇██▇▇▆▆▅▅▄▄▃▃▂▂▁▁▁▁▂▂▃▃▄▄▅▅▆▆▇▇██
+Installing dependencies ...
+[2K[1A[2K[1A[2K[G▃▂▂▁▁▁▁▂▂▃▃▄▄▅▅▆▆▇▇██▇▇▆▆▅▅▄▄▃▃▂▂▁▁▁▁▂▂▃▃▄▄▅▅▆▆▇▇██▇▇▆▆▅▅▄▄▃▃▂▂▁▁▁▁▂▂▃▃▄▄▅▅▆▆▇▇█
+Installing dependencies ...
+[2K[1A[2K[1A[2K[G▃▃▂▂▁▁▁▁▂▂▃▃▄▄▅▅▆▆▇▇██▇▇▆▆▅▅▄▄▃▃▂▂▁▁▁▁▂▂▃▃▄▄▅▅▆▆▇▇██▇▇▆▆▅▅▄▄▃▃▂▂▁▁▁▁▂▂▃▃▄▄▅▅▆▆▇▇
+Installing dependencies ...
+[2K[1A[2K[1A[2K[G▄▃▃▂▂▁▁▁▁▂▂▃▃▄▄▅▅▆▆▇▇██▇▇▆▆▅▅▄▄▃▃▂▂▁▁▁▁▂▂▃▃▄▄▅▅▆▆▇▇██▇▇▆▆▅▅▄▄▃▃▂▂▁▁▁▁▂▂▃▃▄▄▅▅▆▆▇
+Installing dependencies ...
+[2K[1A[2K[1A[2K[G▄▄▃▃▂▂▁▁▁▁▂▂▃▃▄▄▅▅▆▆▇▇██▇▇▆▆▅▅▄▄▃▃▂▂▁▁▁▁▂▂▃▃▄▄▅▅▆▆▇▇██▇▇▆▆▅▅▄▄▃▃▂▂▁▁▁▁▂▂▃▃▄▄▅▅▆▆
+Installing dependencies ...
+[2K[1A[2K[1A[2K[G▅▄▄▃▃▂▂▁▁▁▁▂▂▃▃▄▄▅▅▆▆▇▇██▇▇▆▆▅▅▄▄▃▃▂▂▁▁▁▁▂▂▃▃▄▄▅▅▆▆▇▇██▇▇▆▆▅▅▄▄▃▃▂▂▁▁▁▁▂▂▃▃▄▄▅▅▆
+Installing dependencies ...
+[2K[1A[2K[1A[2K[G▅▅▄▄▃▃▂▂▁▁▁▁▂▂▃▃▄▄▅▅▆▆▇▇██▇▇▆▆▅▅▄▄▃▃▂▂▁▁▁▁▂▂▃▃▄▄▅▅▆▆▇▇██▇▇▆▆▅▅▄▄▃▃▂▂▁▁▁▁▂▂▃▃▄▄▅▅
+Installing dependencies ...
+[2K[1A[2K[1A[2K[G▆▅▅▄▄▃▃▂▂▁▁▁▁▂▂▃▃▄▄▅▅▆▆▇▇██▇▇▆▆▅▅▄▄▃▃▂▂▁▁▁▁▂▂▃▃▄▄▅▅▆▆▇▇██▇▇▆▆▅▅▄▄▃▃▂▂▁▁▁▁▂▂▃▃▄▄▅
+Installing dependencies ...
+[2K[1A[2K[1A[2K[G▆▆▅▅▄▄▃▃▂▂▁▁▁▁▂▂▃▃▄▄▅▅▆▆▇▇██▇▇▆▆▅▅▄▄▃▃▂▂▁▁▁▁▂▂▃▃▄▄▅▅▆▆▇▇██▇▇▆▆▅▅▄▄▃▃▂▂▁▁▁▁▂▂▃▃▄▄
+Installing dependencies ...
+[2K[1A[2K[1A[2K[G▇▆▆▅▅▄▄▃▃▂▂▁▁▁▁▂▂▃▃▄▄▅▅▆▆▇▇██▇▇▆▆▅▅▄▄▃▃▂▂▁▁▁▁▂▂▃▃▄▄▅▅▆▆▇▇██▇▇▆▆▅▅▄▄▃▃▂▂▁▁▁▁▂▂▃▃▄
+Installing dependencies ...
+[2K[1A[2K[1A[2K[G▇▇▆▆▅▅▄▄▃▃▂▂▁▁▁▁▂▂▃▃▄▄▅▅▆▆▇▇██▇▇▆▆▅▅▄▄▃▃▂▂▁▁▁▁▂▂▃▃▄▄▅▅▆▆▇▇██▇▇▆▆▅▅▄▄▃▃▂▂▁▁▁▁▂▂▃▃
+Installing dependencies ...
+[2K[1A[2K[1A[2K[G█▇▇▆▆▅▅▄▄▃▃▂▂▁▁▁▁▂▂▃▃▄▄▅▅▆▆▇▇██▇▇▆▆▅▅▄▄▃▃▂▂▁▁▁▁▂▂▃▃▄▄▅▅▆▆▇▇██▇▇▆▆▅▅▄▄▃▃▂▂▁▁▁▁▂▂▃
+Installing dependencies ...
+[2K[1A[2K[1A[2K[G██▇▇▆▆▅▅▄▄▃▃▂▂▁▁▁▁▂▂▃▃▄▄▅▅▆▆▇▇██▇▇▆▆▅▅▄▄▃▃▂▂▁▁▁▁▂▂▃▃▄▄▅▅▆▆▇▇██▇▇▆▆▅▅▄▄▃▃▂▂▁▁▁▁▂▂
+Installing dependencies ...
+[2K[1A[2K[1A[2K[G▇██▇▇▆▆▅▅▄▄▃▃▂▂▁▁▁▁▂▂▃▃▄▄▅▅▆▆▇▇██▇▇▆▆▅▅▄▄▃▃▂▂▁▁▁▁▂▂▃▃▄▄▅▅▆▆▇▇██▇▇▆▆▅▅▄▄▃▃▂▂▁▁▁▁▂
+Installing dependencies ...
+[2K[1A[2K[1A[2K[G▇▇██▇▇▆▆▅▅▄▄▃▃▂▂▁▁▁▁▂▂▃▃▄▄▅▅▆▆▇▇██▇▇▆▆▅▅▄▄▃▃▂▂▁▁▁▁▂▂▃▃▄▄▅▅▆▆▇▇██▇▇▆▆▅▅▄▄▃▃▂▂▁▁▁▁
+Installing dependencies ...
+2026-04-17T09:25:32.253Z: Reading the content of file at package.json...
+2026-04-17T09:25:32.254Z: Port 3457 is free
+2026-04-17T09:25:32.255Z: Polling tunnel status for cloudflare (attempt 0): starting
+2026-04-17T09:25:32.255Z: Getting a random port...
+2026-04-17T09:25:32.255Z: Random port obtained: 34195
+2026-04-17T09:25:32.755Z: Polling tunnel status for cloudflare (attempt 1): starting
+2026-04-17T09:25:33.257Z: Polling tunnel status for cloudflare (attempt 2): starting
+2026-04-17T09:25:33.756Z: Polling tunnel status for cloudflare (attempt 3): starting
+2026-04-17T09:25:34.257Z: Polling tunnel status for cloudflare (attempt 4): starting
+2026-04-17T09:25:34.721Z: 2026-04-17T09:25:34Z INF +--------------------------------------------------------------------------------------------+
+2026-04-17T09:25:34Z INF |  Your quick Tunnel has been created! Visit it at (it may take some time to be reachable):  |
+2026-04-17T09:25:34Z INF |  https://motivation-diabetes-happy-execute.trycloudflare.com                               |
+2026-04-17T09:25:34Z INF +--------------------------------------------------------------------------------------------+
+
+2026-04-17T09:25:34.721Z: 2026-04-17T09:25:34Z INF Cannot determine default configuration path. No file [config.yml config.yaml] in [~/.cloudflared ~/.cloudflare-warp ~/cloudflare-warp /etc/cloudflared /usr/local/etc/cloudflared]
+2026-04-17T09:25:34Z INF Version 2024.8.2
+2026-04-17T09:25:34Z INF GOOS: linux, GOVersion: go1.22.2, GoArch: amd64
+2026-04-17T09:25:34Z INF Settings: map[ha-connections:1 no-autoupdate:true protocol:quic url:http://localhost:43681]
+
+2026-04-17T09:25:34.722Z: 2026-04-17T09:25:34Z INF Generated Connector ID: 550bbf0c-16bd-4311-889f-c8bf0a0a6cb6
+
+2026-04-17T09:25:34.758Z: Polling tunnel status for cloudflare (attempt 5): starting
+2026-04-17T09:25:34.915Z: 2026-04-17T09:25:34Z INF Initial protocol quic
+
+2026-04-17T09:25:34.915Z: 2026-04-17T09:25:34Z INF ICMP proxy will use 192.168.1.26 as source for IPv4
+
+2026-04-17T09:25:34.915Z: 2026-04-17T09:25:34Z INF ICMP proxy will use 2401:4900:1ce3:d890:f389:ccc:f470:f35f in zone wlo1 as source for IPv6
+
+2026-04-17T09:25:34.915Z: 2026-04-17T09:25:34Z WRN The user running cloudflared process has a GID (group ID) that is not within ping_group_range. You might need to add that user to a group within that range, or instead update the range to encompass a group the user is already in by modifying /proc/sys/net/ipv4/ping_group_range. Otherwise cloudflared will not be able to ping this network error="Group ID 1000 is not between ping group 1 to 0"
+
+2026-04-17T09:25:34.916Z: 2026-04-17T09:25:34Z WRN ICMP proxy feature is disabled error="cannot create ICMPv4 proxy: Group ID 1000 is not between ping group 1 to 0 nor ICMPv6 proxy: socket: permission denied"
+
+2026-04-17T09:25:35.220Z: 2026-04-17T09:25:35Z WRN Your version 2024.8.2 is outdated. We recommend upgrading it to 2026.3.0
+
+2026-04-17T09:25:35.258Z: Polling tunnel status for cloudflare (attempt 6): starting
+2026-04-17T09:25:35.759Z: Polling tunnel status for cloudflare (attempt 7): starting
+2026-04-17T09:25:36.260Z: Polling tunnel status for cloudflare (attempt 8): starting
+2026-04-17T09:25:36.760Z: Polling tunnel status for cloudflare (attempt 9): starting
+2026-04-17T09:25:37.261Z: Polling tunnel status for cloudflare (attempt 10): starting
+2026-04-17T09:25:37.762Z: Polling tunnel status for cloudflare (attempt 11): starting
+2026-04-17T09:25:38.263Z: Polling tunnel status for cloudflare (attempt 12): starting
+2026-04-17T09:25:38.764Z: Polling tunnel status for cloudflare (attempt 13): starting
+2026-04-17T09:25:39.264Z: Polling tunnel status for cloudflare (attempt 14): starting
+2026-04-17T09:25:39.765Z: Polling tunnel status for cloudflare (attempt 15): starting
+2026-04-17T09:25:40.266Z: Polling tunnel status for cloudflare (attempt 16): starting
+2026-04-17T09:25:40.767Z: Polling tunnel status for cloudflare (attempt 17): starting
+2026-04-17T09:25:41.268Z: Polling tunnel status for cloudflare (attempt 18): starting
+2026-04-17T09:25:41.769Z: Polling tunnel status for cloudflare (attempt 19): starting
+2026-04-17T09:25:42.269Z: Polling tunnel status for cloudflare (attempt 20): starting
+2026-04-17T09:25:42.771Z: Polling tunnel status for cloudflare (attempt 21): starting
+2026-04-17T09:25:43.272Z: Polling tunnel status for cloudflare (attempt 22): starting
+2026-04-17T09:25:43.773Z: Polling tunnel status for cloudflare (attempt 23): starting
+2026-04-17T09:25:44.274Z: Polling tunnel status for cloudflare (attempt 24): starting
+2026-04-17T09:25:44.775Z: Polling tunnel status for cloudflare (attempt 25): starting
+2026-04-17T09:25:45.276Z: Polling tunnel status for cloudflare (attempt 26): starting
+2026-04-17T09:25:45.777Z: Polling tunnel status for cloudflare (attempt 27): starting
+2026-04-17T09:25:46.278Z: Polling tunnel status for cloudflare (attempt 28): starting
+2026-04-17T09:25:46.779Z: Polling tunnel status for cloudflare (attempt 29): starting
+2026-04-17T09:25:47.280Z: Polling tunnel status for cloudflare (attempt 30): starting
+2026-04-17T09:25:47.781Z: Polling tunnel status for cloudflare (attempt 31): starting
+2026-04-17T09:25:48.282Z: Polling tunnel status for cloudflare (attempt 32): starting
+2026-04-17T09:25:48.783Z: Polling tunnel status for cloudflare (attempt 33): starting
+2026-04-17T09:25:49.284Z: Polling tunnel status for cloudflare (attempt 34): starting
+2026-04-17T09:25:49.785Z: Polling tunnel status for cloudflare (attempt 35): starting
+2026-04-17T09:25:50.217Z: 2026-04-17T09:25:50Z INF Starting metrics server on 127.0.0.1:33565/metrics
+
+2026-04-17T09:25:50.286Z: Polling tunnel status for cloudflare (attempt 36): starting
+2026-04-17T09:25:50.787Z: Polling tunnel status for cloudflare (attempt 37): starting
+2026-04-17T09:25:51.287Z: Polling tunnel status for cloudflare (attempt 38): starting
+2026-04-17T09:25:51.788Z: Polling tunnel status for cloudflare (attempt 39): starting
+2026-04-17T09:25:52.289Z: Polling tunnel status for cloudflare (attempt 40): starting
+2026-04-17T09:25:52.790Z: Polling tunnel status for cloudflare (attempt 41): starting
+2026-04-17T09:25:53.292Z: Polling tunnel status for cloudflare (attempt 42): starting
+2026-04-17T09:25:53.792Z: Polling tunnel status for cloudflare (attempt 43): starting
+2026-04-17T09:25:54.294Z: Polling tunnel status for cloudflare (attempt 44): starting
+2026-04-17T09:25:54.794Z: Polling tunnel status for cloudflare (attempt 45): starting
+2026-04-17T09:25:55.295Z: Polling tunnel status for cloudflare (attempt 46): starting
+2026-04-17T09:25:55.796Z: Polling tunnel status for cloudflare (attempt 47): starting
+2026-04-17T09:25:56.296Z: Polling tunnel status for cloudflare (attempt 48): starting
+2026-04-17T09:25:56.796Z: Polling tunnel status for cloudflare (attempt 49): starting
+2026-04-17T09:25:57.297Z: Polling tunnel status for cloudflare (attempt 50): starting
+2026-04-17T09:25:57.798Z: Polling tunnel status for cloudflare (attempt 51): starting
+2026-04-17T09:25:58.299Z: Polling tunnel status for cloudflare (attempt 52): starting
+2026-04-17T09:25:58.799Z: Polling tunnel status for cloudflare (attempt 53): starting
+2026-04-17T09:25:59.300Z: Polling tunnel status for cloudflare (attempt 54): starting
+2026-04-17T09:25:59.801Z: Polling tunnel status for cloudflare (attempt 55): starting
+2026-04-17T09:26:00.301Z: Polling tunnel status for cloudflare (attempt 56): starting
+2026-04-17T09:26:00.802Z: Polling tunnel status for cloudflare (attempt 57): starting
+2026-04-17T09:26:01.303Z: Polling tunnel status for cloudflare (attempt 58): starting
+2026-04-17T09:26:01.803Z: Polling tunnel status for cloudflare (attempt 59): starting
+2026-04-17T09:26:02.303Z: Polling tunnel status for cloudflare (attempt 60): starting
+2026-04-17T09:26:02.804Z: Polling tunnel status for cloudflare (attempt 61): starting
+2026-04-17T09:26:03.305Z: Polling tunnel status for cloudflare (attempt 62): starting
+2026-04-17T09:26:03.806Z: Polling tunnel status for cloudflare (attempt 63): starting
+2026-04-17T09:26:04.307Z: Polling tunnel status for cloudflare (attempt 64): starting
+2026-04-17T09:26:04.808Z: Polling tunnel status for cloudflare (attempt 65): starting
+2026-04-17T09:26:05.309Z: Polling tunnel status for cloudflare (attempt 66): starting
+2026-04-17T09:26:05.440Z: 2026/04/17 14:56:05 failed to sufficiently increase receive buffer size (was: 208 kiB, wanted: 7168 kiB, got: 416 kiB). See https://github.com/quic-go/quic-go/wiki/UDP-Buffer-Sizes for details.
+
+2026-04-17T09:26:05.810Z: Polling tunnel status for cloudflare (attempt 67): starting
+2026-04-17T09:26:06.311Z: Polling tunnel status for cloudflare (attempt 68): starting
+2026-04-17T09:26:06.568Z: 2026-04-17T09:26:06Z INF Registered tunnel connection connIndex=0 connection=db9abd75-6a5f-4603-95fb-fda004f9dfcb event=0 ip=198.41.192.167 location=maa05 protocol=quic
+
+2026-04-17T09:26:06.812Z: Polling tunnel status for cloudflare (attempt 69): connected
+2026-04-17T09:26:06.812Z: Getting a random port...
+2026-04-17T09:26:06.813Z: Random port obtained: 33485
+2026-04-17T09:26:06.813Z: Reading cached app information for directory /var/www/html/multi-tracking-app...
+2026-04-17T09:26:06.820Z: Sending "App Management" GraphQL request:
+  query ActiveAppReleaseFromApiKey($apiKey: String!) {
+  app: appByKey(key: $apiKey) {
+    ...AppVersionInfo
+    __typename
+  }
+}
+
+fragment ReleasedAppModule on AppModule {
+  uuid
+  userIdentifier
+  handle
+  config
+  target
+  specification {
+    identifier
+    externalIdentifier
+    name
+    managementExperience
+  }
+}
+
+fragment AppVersionInfo on App {
+  id
+  key
+  organizationId
+  activeRoot {
+    clientCredentials {
+      secrets {
+        key
+      }
+    }
+    grantedShopifyApprovalScopes
+  }
+  activeRelease {
+    id
+    version {
+      name
+      appModules {
+        ...ReleasedAppModule
+      }
+    }
+  }
+}
+
+With variables:
+{
+  "apiKey": "*****"
+}
+
+With request headers:
+ - User-Agent: Shopify CLI; v=3.92.1
+ - Keep-Alive: timeout=30
+ - Sec-CH-UA-PLATFORM: linux
+ - Content-Type: application/json
+
+to https://app.shopify.com/app_management/unstable/graphql.json
+2026-04-17T09:26:07.788Z: Request to https://app.shopify.com/app_management/unstable/graphql.json completed in 968 ms
+With response headers:
+ - content-type: application/json; charset=utf-8
+ - server-timing: processing;dur=106, verdict_flag_enabled;desc="count=3";dur=0.121, _y;desc="5033407f-eab8-45c4-b04e-5e8444588848", _s;desc="6aa8a192-df22-413d-9fcb-35d8963c5129"
+ - x-request-id: 019d9ac3-0cbd-75e8-b141-1c5cf5b4705c-1776417967
+    
+2026-04-17T09:26:07.794Z: Reading cached app information for directory /var/www/html/multi-tracking-app...
+2026-04-17T09:26:07.795Z: Reading the content of file at shopify.app.multi-shipping-tracker1.toml...
+2026-04-17T09:26:07.797Z: Reading the content of file at shopify.app.multi-shipping-tracker1.toml...
+2026-04-17T09:26:07.802Z: Reading the content of file at shopify.app.multi-shipping-tracker.toml...
+2026-04-17T09:26:07.803Z: Reading the content of file at shopify.app.toml...
+2026-04-17T09:26:07.805Z: Reading the content of file at .gitignore...
+2026-04-17T09:26:07.815Z: Reading the content of file at .shopify/project.json...
+2026-04-17T09:26:07.819Z: Notifications to show: 0
+2026-04-17T09:26:07.819Z: Unable to decide project type as no web backend
+2026-04-17T09:26:07.822Z: Getting a random port...
+2026-04-17T09:26:07.823Z: Random port obtained: 43327
+2026-04-17T09:26:07.823Z: Storing app information for directory /var/www/html/multi-tracking-app:{
+  "directory": "/var/www/html/multi-tracking-app",
+  "previousAppId": "ebd221f0ec44ab4860603264af02441c"
+}
+2026-04-17T09:26:07.841Z: Running system process:
+  · Command: npm prefix
+  · Working directory: /var/www/html/multi-tracking-app
+
+2026-04-17T09:26:07.993Z: Obtaining the dependency manager in directory /var/www/html/multi-tracking-app...
+2026-04-17T09:26:08.715Z: Request to https://monorail-edge.shopifysvc.com/v1/produce completed in 546 ms
+With response headers:
+ - x-request-id: b81b37df-5640-45df-8f7e-6fba1d495dd8
+    
+2026-04-17T09:26:08.716Z: Analytics event sent: {
+  "command": "app dev",
+  "time_start": 1776417923937,
+  "time_end": 1776417967826,
+  "total_time": 43889,
+  "success": true,
+  "cli_version": "3.92.1",
+  "ruby_version": "",
+  "node_version": "22.22.2",
+  "is_employee": false,
+  "uname": "linux amd64",
+  "env_ci": false,
+  "env_plugin_installed_any_custom": false,
+  "env_plugin_installed_shopify": "[\"@shopify/cli\"]",
+  "env_shell": "bash",
+  "env_device_id": "01c1487357bb2790b5c03b756c1dfb076768e123",
+  "env_cloud": "localhost",
+  "env_package_manager": "npm",
+  "env_is_global": true,
+  "env_auth_method": "device_auth",
+  "env_is_wsl": false,
+  "env_build_repository": "Shopify/cli",
+  "cmd_app_warning_api_key_deprecation_displayed": false,
+  "cmd_app_all_configs_any": true,
+  "cmd_app_all_configs_clients": "{\"shopify.app.multi-shipping-tracker.toml\":\"1ac49433e9ecb787067975c4973e6f91\",\"shopify.app.multi-shipping-tracker1.toml\":\"ebd221f0ec44ab4860603264af02441c\",\"shopify.app.toml\":\"aadc699330697e0df247f4bc30f6d774\"}",
+  "cmd_app_linked_config_used": true,
+  "cmd_app_linked_config_name": "shopify.app.multi-shipping-tracker1.toml",
+  "cmd_app_linked_config_git_tracked": true,
+  "cmd_app_linked_config_source": "flag",
+  "cmd_app_linked_config_uses_cli_managed_urls": true,
+  "app_extensions_any": false,
+  "app_extensions_breakdown": "{}",
+  "app_extensions_count": 0,
+  "app_extensions_custom_layout": false,
+  "app_extensions_function_any": false,
+  "app_extensions_function_count": 0,
+  "app_extensions_theme_any": false,
+  "app_extensions_theme_count": 0,
+  "app_extensions_ui_any": false,
+  "app_extensions_ui_count": 0,
+  "app_name_hash": "8a2ecf6e9280293d7623106b0655ef52b20b6e9d",
+  "app_path_hash": "ecffdd432910afb79d71841d35ff1d719fb5d429",
+  "app_scopes": "[\"read_fulfillments\",\"read_orders\",\"write_fulfillments\",\"write_orders\"]",
+  "app_web_backend_any": false,
+  "app_web_backend_count": 0,
+  "app_web_custom_layout": false,
+  "app_web_frontend_any": false,
+  "app_web_frontend_count": 0,
+  "env_package_manager_workspaces": false,
+  "business_platform_id": 135366968,
+  "api_key": "****",
+  "cmd_app_reset_used": false,
+  "store_fqdn_hash": "4084d0809a787a7acc819ea3b040c5a5a7e2f7a6",
+  "cmd_dev_tunnel_type": "auto",
+  "cmd_dev_urls_updated": false,
+  "cmd_app_dependency_installation_skipped": false,
+  "cmd_all_timing_network_ms": 8361,
+  "cmd_all_timing_prompts_ms": 0,
+  "cmd_all_launcher": "npm",
+  "cmd_all_topic": "app",
+  "cmd_all_plugin": "@shopify/app",
+  "cmd_all_verbose": true,
+  "cmd_all_path_override": true,
+  "cmd_all_path_override_hash": "ecffdd432910afb79d71841d35ff1d719fb5d429",
+  "cmd_all_last_graphql_request_id": "019d9ac3-0cbd-75e8-b141-1c5cf5b4705c-1776417967",
+  "cmd_all_timing_active_ms": 35527,
+  "cmd_all_exit": "ok",
+  "user_id": "9013e667-0aee-4386-ab3b-1f76ca086adb",
+  "request_ids": [
+    "019d9ac2-65f8-7157-9f63-5481540b6481-1776417924",
+    "019d9ac2-69f0-7b6b-8cfe-552bdcc2fd2b-1776417925",
+    "bdb42b5f-ddc3-4be2-b940-c783ccbab7a5-1776417927",
+    "af848c5b-afd1-4f2b-b7d5-be5473f69083-1776417927",
+    "da2934cf-891d-4d9a-a3e8-088dc40a9d79-1776417928",
+    "019d9ac3-0cbd-75e8-b141-1c5cf5b4705c-1776417967"
+  ],
+  "args": "--store tangelos-com.myshopify.com --verbose",
+  "app_name": "Multi Shipping Tracker",
+  "store_fqdn": "tangelos-com.myshopify.com",
+  "env_plugin_installed_all": "[\"@shopify/cli\"]",
+  "env_shopify_variables": "{}",
+  "metadata": "{\"extraPublic\":{},\"extraSensitive\":{}}"
+}
+2026-04-17T09:26:08.717Z: Setting up GraphiQL HTTP server on port 3457...Preparing dev preview on tangelos-com.myshopify.com2026-04-17T09:26:08.729Z: Setting up the UI extensions HTTP server...2026-04-17T09:26:08.732Z: Setting up the UI extensions Websocket server...2026-04-17T09:26:08.732Z: Setting up the UI extensions bundler and file watching...Proxy server started on port 43681 GraphiQL server started on port 34572026-04-17T09:26:08.745Z: Removing directory at .shopify/dev-bundle...
+2026-04-17T09:26:08.750Z: Creating directory at .shopify/dev-bundle...
+2026-04-17T09:26:08.763Z: File watcher started with 2 paths2026-04-17T09:26:08.787Z: Running system process:
+  · Command: npm prefix
+  · Working directory: /var/www/html/multi-tracking-app
+
+2026-04-17T09:26:09.043Z: Removing file at /tmp/98c800c8-bed4-4bc4-98cc-59da15835f33.tar...
+2026-04-17T09:26:09.053Z: Obtaining the dependency manager in directory /var/www/html/multi-tracking-app...
+2026-04-17T09:26:09.069Z: Sending "App Management" GraphQL request:
+  mutation CreateAssetURL($sourceExtension: SourceExtension!, $organizationId: ID!) {
+  appRequestSourceUploadUrl(
+    sourceExtension: $sourceExtension
+    organizationId: $organizationId
+  ) {
+    sourceUploadUrl
+    userErrors {
+      field
+      message
+      __typename
+    }
+    __typename
+  }
+}
+
+With variables:
+{
+  "sourceExtension": "BR",
+  "organizationId": "gid://shopify/Organization/135366968"
+}
+
+With request headers:
+ - User-Agent: Shopify CLI; v=3.92.1
+ - Keep-Alive: timeout=30
+ - Sec-CH-UA-PLATFORM: linux
+ - Content-Type: application/json
+
+to https://app.shopify.com/app_management/unstable/graphql.json
+2026-04-17T09:26:09.628Z: Request to https://monorail-edge.shopifysvc.com/v1/produce completed in 567 ms
+With response headers:
+ - x-request-id: f05d276d-d1a2-4f6e-b77f-0fb47bfd8d0f
+    
+2026-04-17T09:26:09.629Z: Analytics event sent: {
+  "command": "app dev stop",
+  "time_start": 1776417968772,
+  "time_end": 1776417968772,
+  "total_time": 0,
+  "success": true,
+  "cli_version": "3.92.1",
+  "ruby_version": "",
+  "node_version": "22.22.2",
+  "is_employee": false,
+  "uname": "linux amd64",
+  "env_ci": false,
+  "env_plugin_installed_any_custom": false,
+  "env_plugin_installed_shopify": "[\"@shopify/cli\"]",
+  "env_shell": "bash",
+  "env_device_id": "01c1487357bb2790b5c03b756c1dfb076768e123",
+  "env_cloud": "localhost",
+  "env_package_manager": "npm",
+  "env_is_global": true,
+  "env_auth_method": "device_auth",
+  "env_is_wsl": false,
+  "env_build_repository": "Shopify/cli",
+  "cmd_app_warning_api_key_deprecation_displayed": false,
+  "cmd_app_all_configs_any": true,
+  "cmd_app_all_configs_clients": "{\"shopify.app.multi-shipping-tracker.toml\":\"1ac49433e9ecb787067975c4973e6f91\",\"shopify.app.multi-shipping-tracker1.toml\":\"ebd221f0ec44ab4860603264af02441c\",\"shopify.app.toml\":\"aadc699330697e0df247f4bc30f6d774\"}",
+  "cmd_app_linked_config_used": true,
+  "cmd_app_linked_config_name": "shopify.app.multi-shipping-tracker1.toml",
+  "cmd_app_linked_config_git_tracked": true,
+  "cmd_app_linked_config_source": "flag",
+  "cmd_app_linked_config_uses_cli_managed_urls": true,
+  "app_extensions_any": false,
+  "app_extensions_breakdown": "{}",
+  "app_extensions_count": 0,
+  "app_extensions_custom_layout": false,
+  "app_extensions_function_any": false,
+  "app_extensions_function_count": 0,
+  "app_extensions_theme_any": false,
+  "app_extensions_theme_count": 0,
+  "app_extensions_ui_any": false,
+  "app_extensions_ui_count": 0,
+  "app_name_hash": "8a2ecf6e9280293d7623106b0655ef52b20b6e9d",
+  "app_path_hash": "ecffdd432910afb79d71841d35ff1d719fb5d429",
+  "app_scopes": "[\"read_fulfillments\",\"read_orders\",\"write_fulfillments\",\"write_orders\"]",
+  "app_web_backend_any": false,
+  "app_web_backend_count": 0,
+  "app_web_custom_layout": false,
+  "app_web_frontend_any": false,
+  "app_web_frontend_count": 0,
+  "env_package_manager_workspaces": false,
+  "business_platform_id": 135366968,
+  "api_key": "****",
+  "cmd_app_reset_used": false,
+  "store_fqdn_hash": "4084d0809a787a7acc819ea3b040c5a5a7e2f7a6",
+  "cmd_dev_tunnel_type": "auto",
+  "cmd_dev_urls_updated": false,
+  "cmd_app_dependency_installation_skipped": false,
+  "cmd_all_timing_network_ms": 8907,
+  "cmd_all_timing_prompts_ms": 0,
+  "cmd_all_launcher": "npm",
+  "cmd_all_topic": "app",
+  "cmd_all_plugin": "@shopify/app",
+  "cmd_all_verbose": true,
+  "cmd_all_path_override": true,
+  "cmd_all_path_override_hash": "ecffdd432910afb79d71841d35ff1d719fb5d429",
+  "cmd_all_last_graphql_request_id": "019d9ac3-0cbd-75e8-b141-1c5cf5b4705c-1776417967",
+  "cmd_all_timing_active_ms": -8908,
+  "cmd_all_exit": "ok",
+  "user_id": "9013e667-0aee-4386-ab3b-1f76ca086adb",
+  "request_ids": [
+    "019d9ac2-65f8-7157-9f63-5481540b6481-1776417924",
+    "019d9ac2-69f0-7b6b-8cfe-552bdcc2fd2b-1776417925",
+    "bdb42b5f-ddc3-4be2-b940-c783ccbab7a5-1776417927",
+    "af848c5b-afd1-4f2b-b7d5-be5473f69083-1776417927",
+    "da2934cf-891d-4d9a-a3e8-088dc40a9d79-1776417928",
+    "019d9ac3-0cbd-75e8-b141-1c5cf5b4705c-1776417967"
+  ],
+  "args": "--store tangelos-com.myshopify.com --verbose",
+  "app_name": "Multi Shipping Tracker",
+  "store_fqdn": "tangelos-com.myshopify.com",
+  "env_plugin_installed_all": "[\"@shopify/cli\"]",
+  "env_shopify_variables": "{}",
+  "metadata": "{\"extraPublic\":{},\"extraSensitive\":{}}"
+}
+2026-04-17T09:26:09.629Z: Completed command app dev
+2026-04-17T09:26:09.835Z: Request to https://app.shopify.com/app_management/unstable/graphql.json completed in 765 ms
+With response headers:
+ - content-type: application/json; charset=utf-8
+ - server-timing: processing;dur=179, verdict_flag_enabled;desc="count=3";dur=0.126, _y;desc="89493f9b-2086-4659-885c-b63aefca0a2a", _s;desc="d1d3edbf-cc77-45f6-8a61-b1d28a65642f", cfRequestDuration;dur=521.999836
+ - x-request-id: d983ecfd-190a-4d90-9cf6-e90e7eae6f7f-1776417969
+    
+2026-04-17T09:26:09.849Z: Sync-reading the content of file at .shopify/dev-bundle.br...
+2026-04-17T09:26:10.648Z: Request to https://partners-extensions-scripts-bucket.storage.googleapis.com/deployments/app_sources/135366968/4393da7c-cad4-4532-9890-2d1ac6daace0/source.br?X-Goog-Algorithm=GOOG4-RSA-SHA256&X-Goog-Credential=argo-project-sa%40shopify-tiers.iam.gserviceaccount.com%2F20260417%2Fauto%2Fstorage%2Fgoog4_request&X-Goog-Date=20260417T092609Z&X-Goog-Expires=3600&X-Goog-SignedHeaders=host&X-Goog-Signature=61812a5336b08e086258be4b7798aed0f367edc1c64953d7b4510388411ac8ab1c4d1d34ab4830ea21737c07de8b4c5dd656588faded08f09e86a5e97e66b05fd4cc20c201594e8b8a025b94a9e24dbef0c9b62593e876d5d6e15bc97b72d609e7be6a5f6a56bbb29564a9cbb54b77b43c330e16ce82993546f5799dd157d540366039685f1c81ba595c527bab3c943e572f9d9248fd15e2ddabcfb9281d7115ca4af902f1b6d227b37f149d729dda9d5e4c7d55f3863378b9fafddc57b2a71ac9a50193522611a0eb63b58cd11e9dad4bf5fda0b5918ecb4517f6223774e8a815bb65b83d9eb068ab2d638e49fe609b193d51090d0d4c066bb0fdd0bafd6d2c completed in 799 ms
+With response headers:
+ - content-type: text/html; charset=UTF-8
+ - etag: "a7638108607393250471f78a43784fdb"
+    
+2026-04-17T09:26:10.654Z: Sending "App Dev" GraphQL request:
+  mutation DevSessionCreate($appId: String!, $assetsUrl: String!, $websocketUrl: String) {
+  devSessionCreate(
+    appId: $appId
+    assetsUrl: $assetsUrl
+    websocketUrl: $websocketUrl
+  ) {
+    devSession {
+      websocketUrl
+      updatedAt
+      user {
+        id
+        email
+        __typename
+      }
+      app {
+        id
+        key
+        __typename
+      }
+      __typename
+    }
+    warnings {
+      message
+      code
+      __typename
+    }
+    userErrors {
+      message
+      on
+      field
+      category
+      __typename
+    }
+    __typename
+  }
+}
+
+With variables:
+{
+  "appId": "348688875521",
+  "assetsUrl": "https://partners-extensions-scripts-bucket.storage.googleapis.com/deployments/app_sources/135366968/4393da7c-cad4-4532-9890-2d1ac6daace0/source.br?X-Goog-Algorithm=GOOG4-RSA-SHA256&X-Goog-Credential=argo-project-sa%40shopify-tiers.iam.gserviceaccount.com%2F20260417%2Fauto%2Fstorage%2Fgoog4_request&X-Goog-Date=20260417T092609Z&X-Goog-Expires=3600&X-Goog-SignedHeaders=host&X-Goog-Signature=61812a5336b08e086258be4b7798aed0f367edc1c64953d7b4510388411ac8ab1c4d1d34ab4830ea21737c07de8b4c5dd656588faded08f09e86a5e97e66b05fd4cc20c201594e8b8a025b94a9e24dbef0c9b62593e876d5d6e15bc97b72d609e7be6a5f6a56bbb29564a9cbb54b77b43c330e16ce82993546f5799dd157d540366039685f1c81ba595c527bab3c943e572f9d9248fd15e2ddabcfb9281d7115ca4af902f1b6d227b37f149d729dda9d5e4c7d55f3863378b9fafddc57b2a71ac9a50193522611a0eb63b58cd11e9dad4bf5fda0b5918ecb4517f6223774e8a815bb65b83d9eb068ab2d638e49fe609b193d51090d0d4c066bb0fdd0bafd6d2c",
+  "websocketUrl": "wss://motivation-diabetes-happy-execute.trycloudflare.com/extensions"
+}
+
+With request headers:
+ - User-Agent: Shopify CLI; v=3.92.1
+ - Keep-Alive: timeout=30
+ - Sec-CH-UA-PLATFORM: linux
+ - Content-Type: application/json
+
+to https://tangelos-com.myshopify.com/app_dev/unstable/graphql.json
+2026-04-17T09:26:11.472Z: Request to https://tangelos-com.myshopify.com/app_dev/unstable/graphql.json completed in 818 ms
+With response headers:
+ - content-type: application/json; charset=utf-8
+ - server-timing: processing;dur=297, verdict_flag_enabled;desc="count=16";dur=0.867, _y;desc="454515e8-928e-4b40-b14f-e873da812391", _s;desc="12249fcf-74ce-4f06-9528-87802c42e079", cfRequestDuration;dur=628.999949, ipv6
+ - x-request-id: f8e53fec-9362-4b36-b41b-281a577be9d2-1776417970
+    
+❌ Error└  Shop is not configured for app development╭─ error ──────────────────────────────────────────────────────────────────────╮
+│                                                                              │
+│  Failed to start dev preview.                                                │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+
